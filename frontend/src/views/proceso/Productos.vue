@@ -131,8 +131,8 @@
         })
       },
       fetchItems() {
-        let uri = 'http://localhost:3000/api/productos';
-        axios.get(uri).then((response) => {
+        let apiUrl = process.env.VUE_APP_API_URL || 'http://localhost:3000/api';
+        axios.get(`${apiUrl}/productos`).then((response) => {
           this.items = [];
           response.data.forEach(item => {
             this.items.push({
@@ -161,7 +161,8 @@
         if (this.$v.form.$anyError) {
           return
         }
-        axios.post('http://localhost:3000/api/productos', this.form)
+        let apiUrl = process.env.VUE_APP_API_URL || 'http://localhost:3000/api';
+        axios.post(`${apiUrl}/productos`, this.form)
           .then((response) => {
             if (response.status == 200) {
               this.fetchItems();
