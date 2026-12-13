@@ -3,6 +3,7 @@ module.exports = app => {
 
   var router = require("express").Router();
 
+  router.post("/", productos.create);
   router.get("/", productos.findAll);
 
   app.use('/api/productos', router);

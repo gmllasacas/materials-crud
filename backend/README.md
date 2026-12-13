@@ -20,7 +20,10 @@ Execute the command to install the required modules.
 ```
 npm install
 ```
-Create a MySQL database named 'database' and modify the connection parameters on `app/config/db.config.js`
+Copy `.env.example` to `.env` and configure your environment variables:
+
+- For **MySQL** (`DB_DIALECT=mysql`): create a MySQL database (default `database`) and set `DB_HOST`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` in `.env`.
+- For **SQLite** (`DB_DIALECT=sqlite`): set `DB_DIALECT=sqlite` and `DB_STORAGE=./database.sqlite` in `.env` (no external database server required).
 
 Then execute the command to start the server on the port 3000, also this create some tables
 
@@ -28,7 +31,11 @@ Then execute the command to start the server on the port 3000, also this create 
 node server.js
 ```
 
-Finally, execute the script `script.sql` from root to populate the table 'producto'
+Finally, populate the initial `productos` records:
+
+```
+npm run seed
+```
 
 ## TODO 
 

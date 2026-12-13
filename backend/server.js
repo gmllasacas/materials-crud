@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 // const bodyParser = require("body-parser"); /* deprecated */
 const cors = require("cors");
@@ -5,7 +6,7 @@ const cors = require("cors");
 const app = express();
 
 var corsOptions = {
-  origin: "http://localhost:8080"
+  origin: process.env.CORS_ORIGIN || "http://localhost:8080"
 };
 
 app.use(cors(corsOptions));
@@ -18,10 +19,8 @@ app.use(express.urlencoded({ extended: true }));   /* bodyParser.urlencoded() is
 
 const db = require("./app/models");
 
-//db.sequelize.sync();
-// drop the table if it already exists
-db.sequelize.sync({ force: true }).then(() => {
-  console.log("Drop and re-sync db.");
+db.sequelize.sync().then(() => {
+  console.log("Synced db.");
 });
 
 // simple route
